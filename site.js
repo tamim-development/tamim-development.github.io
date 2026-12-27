@@ -38,26 +38,20 @@
   const ask = () => { if (!due) { due = true; requestAnimationFrame(scrolled) } }
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); scrolled()
 
-  // the word that changes in the title
-  const words = all('.roll>span')
-  if (words.length && !calm) {
-    let i = 0
-    setInterval(() => {
-      if (document.hidden) return
-      words.forEach(w => w.classList.remove('off'))
-      words[i].classList.replace('on', 'off'); i = (i + 1) % words.length; words[i].classList.add('on')
-    }, 2400)
+  // every strike of the storm writes the next word of the title
+  const words = all('.roll>span'), sky = $('#scene')
+  if (sky && !calm) {
+    let i = 0, timer
+    const strike = () => {
+      sky.classList.remove('strike'); void sky.getBoundingClientRect(); sky.classList.add('strike')
+      words[i].classList.remove('on'); i = (i + 1) % words.length; words[i].classList.add('on')
+    }
+    const again = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) strike() }, 4200) }
+    sky.addEventListener('click', () => { strike(); again() }); again()
   }
 
   // follow the mouse
   if (mouse && !calm) {
-    const stage = $('.stage')
-    if (stage) stage.closest('.hero').addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect()
-      stage.style.setProperty('--px', Math.max(-1.4, Math.min(1.4, (e.clientX - r.left - r.width / 2) / r.width)))
-      stage.style.setProperty('--py', Math.max(-1.2, Math.min(1.2, (e.clientY - r.top - r.height / 2) / r.height)))
-    })
-    for (const e of all('.door,.card')) e.addEventListener('pointermove', v => { const r = e.getBoundingClientRect(); e.style.setProperty('--mx', v.clientX - r.left + 'px'); e.style.setProperty('--my', v.clientY - r.top + 'px') })
     for (const e of all('.tilt')) {
       e.addEventListener('pointermove', v => { const r = e.getBoundingClientRect(); e.style.setProperty('--rx', (v.clientX - r.left) / r.width * 2 - 1); e.style.setProperty('--ry', (v.clientY - r.top) / r.height * 2 - 1) })
       e.addEventListener('pointerleave', () => { e.style.setProperty('--rx', 0); e.style.setProperty('--ry', 0) })
@@ -114,47 +108,4 @@
     const at = li => li.querySelector('time').dateTime
     for (const ul of all('.news')) ul.append(...[...ul.children].sort((a, b) => at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0))
   })
-  // circuit lines with light running through them
-  for (const cv of all('.wire')) {
-    const c = cv.getContext('2d'), G = 36
-    let W, H, set = [], live = false, at = { x: -999, y: -999 }, last = 0
-    const make = () => {
-      const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5)
-      W = r.width; H = r.height; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0)
-      set = Array.from({ length: Math.min(46, Math.round(W * H / 22000)) }, () => {
-        let x = Math.round(Math.random() * W / G) * G, y = Math.round(Math.random() * H / G) * G
-        const p = [[x, y]], dir = Math.random() < .5 ? 1 : -1
-        for (let i = 0, n = 2 + Math.random() * 3; i < n; i++) {
-          x += dir * G * (1 + Math.floor(Math.random() * 4)); p.push([x, y])
-          const v = (Math.random() < .5 ? 1 : -1) * G * (1 + Math.floor(Math.random() * 2)); x += dir * Math.abs(v); y += v; p.push([x, y])
-        }
-        const len = [0]; for (let i = 1; i < p.length; i++) len.push(len[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]))
-        return { p, len, all: len.at(-1), pos: Math.random() * 900, sp: 70 + Math.random() * 110 }
-      })
-    }
-    const spot = (t, d) => { let i = 1; while (i < t.len.length - 1 && t.len[i] < d) i++; const f = (d - t.len[i - 1]) / (t.len[i] - t.len[i - 1]), a = t.p[i - 1], b = t.p[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] }
-    const draw = dt => {
-      c.clearRect(0, 0, W, H); c.lineJoin = 'round'
-      for (const t of set) {
-        const near = t.p.some(q => Math.hypot(q[0] - at.x, q[1] - at.y) < 130)
-        c.strokeStyle = c.fillStyle = near ? '#2f62ffcc' : '#2b4be04d'; c.lineWidth = 1.5
-        c.beginPath(); t.p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke()
-        for (const q of [t.p[0], t.p.at(-1)]) { c.beginPath(); c.arc(q[0], q[1], 3.5, 0, 7); c.fill() }
-        if (calm) continue
-        t.pos = (t.pos + t.sp * dt) % (t.all + 500)
-        const a = Math.max(0, t.pos - 46), b = Math.min(t.all, t.pos)
-        if (b > a) {
-          c.strokeStyle = '#12e6ff'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(...spot(t, a))
-          t.len.forEach((l, i) => { if (l > a && l < b) c.lineTo(...t.p[i]) }); c.lineTo(...spot(t, b)); c.stroke()
-        }
-      }
-    }
-    const tick = n => { if (!live) return; draw(Math.min(.05, (n - last) / 1000)); last = n; requestAnimationFrame(tick) }
-    let w0 = 0
-    const size = new ResizeObserver(() => { const w = cv.clientWidth; if (Math.abs(w - w0) > 1 || !set.length) { w0 = w; make() } if (!live) draw(0) })
-    size.observe(cv)
-    const look = new IntersectionObserver(([e]) => { const v = e.isIntersecting && !calm; if (v && !live) { live = true; last = performance.now(); requestAnimationFrame(tick) } else if (!v) live = false })
-    look.observe(cv)
-    if (mouse) cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); at = { x: e.clientX - r.left, y: e.clientY - r.top } })
-  }
 }
