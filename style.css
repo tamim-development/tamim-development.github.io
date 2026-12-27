@@ -35,7 +35,7 @@ header{position:sticky;top:0;z-index:20;background:var(--storm);color:#fff;paddi
 header::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--bolt);transform:scaleX(var(--read,0));transform-origin:left}
 [dir=rtl] header::after{transform-origin:right}
 header .in{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;text-decoration:none;direction:ltr;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;text-decoration:none;min-height:48px}
 .brand svg{width:42px;height:42px;transition:transform .3s var(--out)}
 .brand:hover svg{transform:translateY(-3px)}
 nav{display:flex;gap:4px;margin-inline-start:auto}
