@@ -266,3 +266,4 @@ html{scroll-behavior:auto}
 .js .rv{opacity:1;transform:none}
 .tilt img{transform:none}
 }
+.part{color:var(--mint);font-weight:600;margin-top:12px}
