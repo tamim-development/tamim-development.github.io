@@ -195,6 +195,7 @@
 .live .ph-up .fillarc{stroke:#ffdb3f;filter:drop-shadow(0 0 9px rgb(255 219 63/.6))}
 .live .tick{stroke:#58d6c6;stroke-width:3;opacity:.6}
 .live .needle{fill:#ffdb3f}
+.live #nw-needle{transform-origin:260px 192px;transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
 .live .hub{fill:#17655e;stroke:#ffdb3f;stroke-width:3}
 .live .hub2{fill:#ffdb3f}
 .live .ph-idle #nw-needle path{transform-origin:260px 192px;animation:l-shiver .22s ease-in-out infinite alternate}
