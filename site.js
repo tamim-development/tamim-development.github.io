@@ -108,4 +108,31 @@
     const at = li => li.querySelector('time').dateTime
     for (const ul of all('.news')) ul.append(...[...ul.children].sort((a, b) => at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0))
   })
+  // service status: every service is asked from here. A service that does not answer in 10 seconds counts as down.
+  const rows = all('[data-st]')
+  if (rows.length) {
+    const get = (u, good) => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(1e4) }).then(async r => r.ok && good(await r.json())).catch(() => false)
+    const ASK = {
+      mail: () => get('https://api.barqmail.dpdns.org/api/status', j => j.ok === true),
+      key: () => get('https://barq-license.tamimraji1997.workers.dev/health', j => j.ok === true),
+      get: () => get('https://api.github.com/repos/tamim-97/barq-mail/releases/latest', j => !!j.tag_name)
+    }
+    const again = $('#st-again'), line = $('#st-say')
+    const check = async () => {
+      if (again.disabled) return
+      again.disabled = true
+      const up = await Promise.all(rows.map(async li => {
+        const ok = await ASK[li.dataset.st](), e = li.querySelector('.st')
+        li.className = ok ? 'up' : 'down'; say(e, ok ? 'تعمل' : 'لا تستجيب', ok ? 'Working' : 'Not answering')
+        return ok
+      }))
+      const n = up.filter(x => !x).length
+      if (!n) say(line, 'جميع الخدمات تعمل.', 'All services are working.')
+      else if (n === rows.length) say(line, 'لم تصل الصفحة إلى أي خدمة. تحقق من اتصالك بالإنترنت.', 'This page could not reach any service. Check your internet connection.')
+      else say(line, 'بعض الخدمات لا تستجيب الآن.', 'Some services are not answering right now.')
+      again.disabled = false
+    }
+    again.onclick = check; check()
+    setInterval(() => { if (!document.hidden) check() }, 12e4)
+  }
 }
