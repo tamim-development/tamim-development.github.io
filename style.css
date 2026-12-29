@@ -284,3 +284,17 @@ html{scroll-behavior:auto}
 @media (max-width:720px){.log>li{grid-template-columns:minmax(0,1fr);gap:8px}.status li{grid-template-columns:44px minmax(0,1fr);padding:18px;gap:14px}.status .ic{width:44px;height:44px;padding:10px}.status .st{grid-column:1/-1;text-align:center}}
 #st-again{font:inherit;font-weight:700;border:0;cursor:pointer}
 #st-again:disabled{opacity:.6}
+
+/* the blue Windows window, explained */
+.bw{margin-top:56px;padding:34px;border-radius:26px;background:var(--panel);border:1px solid var(--line)}
+.bw>p{color:var(--soft);margin-top:8px;max-width:52em}
+.bw ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
+.bw li p{font-weight:600;margin-top:14px}
+.bw .bw-care{color:var(--ink);font-weight:600;margin-top:26px;padding-inline-start:16px;border-inline-start:4px solid var(--bolt)}
+.bw-win{display:grid;gap:12px;align-content:start;min-height:236px;padding:24px;border-radius:14px;background:#1f5fae;color:#fff;font-family:"Segoe UI",sans-serif}
+.bw-win b{font-weight:400;font-size:23px}
+.bw-win i{display:block;height:8px;border-radius:4px;background:rgb(255 255 255/.28)}.bw-win i+i{width:72%}.bw-win i+i+i{width:40%}
+.bw-win u{justify-self:start;padding:4px 10px;margin-inline-start:-10px;border-radius:8px;outline:3px solid var(--bolt)}
+.bw .bw-win p{display:flex;justify-content:flex-end;gap:12px;margin:auto 0 0;font-weight:400}
+.bw-win s{text-decoration:none;padding:6px 20px;border:2px solid #fff}.bw-win .on{outline:3px solid var(--bolt);outline-offset:3px}
+@media (max-width:720px){.bw{padding:22px}.bw ol{grid-template-columns:minmax(0,1fr)}}
