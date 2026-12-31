@@ -59,7 +59,7 @@
 @keyframes i-wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0)}}
 [dir=rtl] #intro b{animation-name:i-wiper}@keyframes i-wiper{from{clip-path:inset(0 0 0 100%);transform:translateX(30px)}to{clip-path:inset(0)}}
 .four4{display:flex;gap:20px}.four4 img{width:62px;height:62px;animation:i-pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
-.four4 img:nth-child(1){animation-delay:2.36s}.four4 img:nth-child(2){animation-delay:2.47s}.four4 img:nth-child(3){animation-delay:2.58s}.four4 img:nth-child(4){animation-delay:2.69s}
+.four4 img:nth-child(1){animation-delay:2.36s}.four4 img:nth-child(2){animation-delay:2.47s}.four4 img:nth-child(3){animation-delay:2.58s}.four4 img:nth-child(4){animation-delay:2.69s}.four4 img:nth-child(5){animation-delay:2.8s}
 @keyframes i-pop{from{opacity:0;transform:translateY(34px) scale(.2)}}
 #intro .flash{position:absolute;inset:0;background:#fff6c4;opacity:0;pointer-events:none;animation:i-flash .4s 1.56s ease-out}@keyframes i-flash{0%{opacity:.55}100%{opacity:0}}
 #intro .skip{position:absolute;bottom:22px;inset-inline-end:26px;font:500 16px var(--font);color:var(--mint);background:none;border:0;padding:12px 20px;border-radius:12px;cursor:pointer}
@@ -69,6 +69,17 @@
 @media(max-width:900px){.lives,.top.pic>.in,.lives>:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}.top.pic .live{max-width:340px;margin-inline:auto}.live{min-height:0}}
 @media(max-width:620px){.mk{scale:.8}#intro b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.intro #intro{display:none}}
+
+.live .l-t2,.live .l-go2{fill:none;stroke:rgba(191,230,222,.22);stroke-width:7;stroke-linecap:round}.live .l-go2{stroke:#ffdb3f;stroke-dasharray:14 22;animation:l-go2 1.1s infinite linear}
+.live .l-box{fill:rgba(255,255,255,.07);stroke:rgba(191,230,222,.35);stroke-width:3}
+.live .l-bar{fill:#58d6c6;transform-box:fill-box;transform-origin:center;animation:l-bar 1s var(--d) infinite alternate ease-in-out}
+.live .l-ring{fill:none;stroke:#ffdb3f;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:l-ring 1.8s infinite ease-out}
+.live .l-type{fill:#bfe6de;transform-box:fill-box;transform-origin:left;animation:l-type 4s infinite both}
+.live .l-film{fill:#ffdb3f}.live .l-play{fill:#0a3d3a}.live .l-fall{animation:l-fall 4s infinite both}
+.live .l-trayc{fill:none;stroke:#58d6c6;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.live .l-tick{fill:none;stroke:#ffdb3f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;animation:l-tick 4s infinite both}
+@keyframes l-go2{to{stroke-dashoffset:-36}}@keyframes l-bar{from{transform:scaleY(.35)}}@keyframes l-ring{to{transform:scale(1.500);opacity:0}}
+@keyframes l-type{0%{transform:scaleX(0)}22%,100%{transform:none}}@keyframes l-fall{0%,24%{transform:translateY(-34px) scale(.9);opacity:0}36%{transform:none;opacity:1}52%{transform:none;opacity:1}66%,100%{transform:translateY(74px);opacity:0}}@keyframes l-tick{0%,66%{stroke-dashoffset:70;opacity:0}74%{opacity:1}82%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .live .scn h2{font-size:25px;line-height:1.35}
 .live .z-bolt{fill:var(--bolt)}
 .live .z-wire{fill:none;stroke:var(--storm-3);stroke-width:4;stroke-linecap:round}
